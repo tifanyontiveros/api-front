@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Alumnos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <span class="brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            App Alumnos
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link active-nav" href="#" onclick="mostrarSeccion('listar', this)">
+                        <i class="bi bi-list-ul"></i> Listar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="mostrarSeccion('agregar', this)">
+                        <i class="bi bi-person-plus"></i> Agregar
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="mostrarSeccion('buscarId', this)">
+                        <i class="bi bi-search"></i> Buscar ID
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="mostrarSeccion('buscarMatricula', this)">
+                        <i class="bi bi-card-text"></i> Buscar Matrícula
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="mostrarSeccion('actualizar', this)">
+                        <i class="bi bi-pencil-square"></i> Actualizar
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    
+    <div id="alertaContainer"></div>
+
+
+    <div class="page-header">
+        <div class="page-icon h-primary" id="pageIcon">
+            <i class="bi bi-list-ul" style="color:var(--primary);font-size:1rem;"></i>
+        </div>
+        <h2 id="tituloPagina">Lista de Alumnos</h2>
+    </div>
+    <hr>
+
+    
+    <div id="seccionListar" class="seccion">
+        <div class="tabla-header">
+            <h5>Todos los alumnos</h5>
+            <button class="btn-refresh" onclick="listarAlumnos()">
+                <i class="bi bi-arrow-clockwise"></i> Actualizar
+            </button>
+        </div>
+        <div class="table-wrapper">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Matrícula</th>
+                            <th>Nombre</th>
+                            <th>Domicilio</th>
+                            <th>Fecha Nac.</th>
+                            <th>Sexo</th>
+                            <th>Status</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAlumnos">
+                        <tr>
+                            <td colspan="8" style="text-align:center;color:var(--text-muted);padding:2rem;">
+                                <i class="bi bi-hourglass-split"></i> Cargando...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="seccionAgregar" class="seccion" style="display:none;">
+        <div class="card">
+            <div class="card-header h-success">
+                <i class="bi bi-person-plus-fill"></i> Registrar Alumno
+            </div>
+            <div class="card-body">
+                <form id="formAgregar" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Matrícula</label>
+                            <input type="text" id="matricula" class="form-control" maxlength="10" placeholder="Ej: 2023030001">
+                            <div class="invalid-feedback">Matrícula requerida.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Nombre completo</label>
+                            <input type="text" id="nombre" class="form-control" maxlength="45" placeholder="Ej: Juan Pérez">
+                            <div class="invalid-feedback">Nombre requerido.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Domicilio</label>
+                            <input type="text" id="domicilio" class="form-control" maxlength="45" placeholder="Ej: Av. Reforma 10">
+                            <div class="invalid-feedback">Domicilio requerido.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Fecha de Nacimiento</label>
+                            <input type="date" id="fechanac" class="form-control">
+                            <div class="invalid-feedback">Fecha requerida.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Sexo</label>
+                            <select id="sexo" class="form-select">
+                                <option value="">-- Seleccionar --</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                            <div class="invalid-feedback">Selecciona un sexo.</div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-plus-circle"></i> Insertar alumno
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="seccionBuscarId" class="seccion" style="display:none;">
+        <div class="card">
+            <div class="card-header h-primary">
+                <i class="bi bi-search"></i> Buscar por ID
+            </div>
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">ID del alumno</label>
+                        <input type="number" id="buscarIdInput" class="form-control" placeholder="Ej: 1" min="1">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" onclick="buscarPorId()">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+                <div id="resultadoBuscarId"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="seccionBuscarMatricula" class="seccion" style="display:none;">
+        <div class="card">
+            <div class="card-header h-info">
+                <i class="bi bi-card-text"></i> Buscar por Matrícula
+            </div>
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Matrícula</label>
+                        <input type="text" id="buscarMatriculaInput" class="form-control" placeholder="Ej: 2023030001">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-info w-100" onclick="buscarPorMatricula()">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                    </div>
+                </div>
+                <div id="resultadoBuscarMatricula"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="seccionActualizar" class="seccion" style="display:none;">
+        <div class="card">
+            <div class="card-header h-warning">
+                <i class="bi bi-pencil-square"></i> Actualizar Alumno
+            </div>
+            <div class="card-body">
+                <form id="formActualizar" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <label class="form-label">ID</label>
+                            <input type="number" id="actualizarId" class="form-control" placeholder="ID" min="1">
+                            <div class="invalid-feedback">ID requerido.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" id="actualizarNombre" class="form-control" maxlength="45">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Domicilio</label>
+                            <input type="text" id="actualizarDomicilio" class="form-control" maxlength="45">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Fecha Nac.</label>
+                            <input type="date" id="actualizarFecha" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Sexo</label>
+                            <select id="actualizarSexo" class="form-select">
+                                <option value="">-- --</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Femenino</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-save"></i> Guardar cambios
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div id="resultadoActualizar" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="container">
+        <span>&copy; 2026 App Alumnos &mdash; Sistema de Gestión Escolar</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
